@@ -13,6 +13,7 @@ Allow: /reviews
 Allow: /forum-presentation/
 Allow: /premium-soprovozhdenie-moskva.html
 Allow: /reglament/
+Allow: /nomer/
 Allow: /guides/reglament-raboty/
 
 Sitemap: https://presidentmodel.io/sitemap.xml
