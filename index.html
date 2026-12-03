@@ -1398,7 +1398,7 @@ img{content-visibility:auto;}
     radial-gradient(circle at 50% 48%,rgba(255,255,255,.96),rgba(244,247,246,.91) 48%,rgba(230,235,233,.94));
   opacity:1;
   visibility:visible;
-  transition:opacity .58s cubic-bezier(.22,1,.36,1),visibility .58s;
+  transition:opacity .32s cubic-bezier(.22,1,.36,1),visibility .32s;
   overflow:hidden;
 }
 #president-loader::before{
@@ -2553,17 +2553,34 @@ html.has-glisse-shell body::after{
   var loader=document.getElementById('president-loader');
   if(!loader) return;
   var started=performance.now();
+  var minMs=720;
+  var maxMs=1600;
+  var done=false;
   var hide=function(){
+    if(done) return;
+    done=true;
     var elapsed=performance.now()-started;
-    var remaining=Math.max(0,2000-elapsed);
+    var remaining=Math.max(0,minMs-elapsed);
     setTimeout(function(){
       requestAnimationFrame(function(){
         loader.classList.add('is-hidden');
       });
     }, remaining);
   };
+  var armHero=function(){
+    var hero=document.querySelector('.hero img');
+    if(!hero) return;
+    if(hero.complete) hide();
+    else hero.addEventListener('load', hide, {once:true});
+  };
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', armHero, {once:true});
+  } else {
+    armHero();
+  }
   if(document.readyState === 'complete') hide();
   else window.addEventListener('load', hide, {once:true});
+  setTimeout(hide, maxMs);
 })();
 </script>
 
