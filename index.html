@@ -23,6 +23,11 @@
 <link href="/favicon.ico" rel="icon" type="image/x-icon"/>
 <link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/favicon-192x192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link rel="preconnect" href="https://president-analytics.vercel.app" crossorigin/>
+<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin/>
+<link rel="preload" as="image" href="assets/asset-02.webp" fetchpriority="high"/>
+<link rel="preload" as="style" href="assets/glisse-shell/shell.css?v=20261203g"/>
+<link rel="preload" as="script" href="assets/glisse-shell/shell.js?v=20261203g"/>
 <script defer src="https://president-analytics.vercel.app/s.js"></script>
 <style>
 :root{--bg:#f5f4f1;--ink:#111;--muted:#706d67;--line:#dedbd5;--dark:#111;--glass:rgba(255,255,255,.08);--gold:#b89450}
@@ -2656,7 +2661,7 @@ html.has-glisse-shell body::after{
 <button class="hero-start-cta" data-vr="0" type="button">Слушать отзывы моделей</button>
 <button class="hero-start-cta" aria-controls="apartment-tour-video" aria-expanded="false" id="apartment-tour-toggle" type="button">Видеообзор квартиры</button>
 <a class="hero-start-cta" href="/reviews">Все отзывы об агентстве →</a>
-<video controls hidden id="apartment-tour-video" playsinline preload="metadata" src="assets/apartment-tour.mp4"></video>
+<video controls hidden id="apartment-tour-video" playsinline preload="none" src="assets/apartment-tour.mp4"></video>
 </div>
 </div>
 </div>
@@ -7135,7 +7140,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 
-<link rel="stylesheet" href="assets/glisse-shell/shell.css?v=20261203f"/>
+<link rel="stylesheet" href="assets/glisse-shell/shell.css?v=20261203g"/>
 <script>
 (function () {
   var loaded = false;
@@ -7143,7 +7148,7 @@ document.addEventListener('DOMContentLoaded',function(){
     if (loaded) return;
     loaded = true;
     var s = document.createElement("script");
-    s.src = "assets/glisse-shell/shell.js?v=20261203f";
+    s.src = "assets/glisse-shell/shell.js?v=20261203g";
     s.defer = true;
     s.onerror = function () {
       console.warn("[glisse-shell] failed to load header/footer bundle");
@@ -7151,12 +7156,85 @@ document.addEventListener('DOMContentLoaded',function(){
     document.head.appendChild(s);
   }
   if ("requestIdleCallback" in window) {
-    requestIdleCallback(loadGlisseShell, { timeout: 1800 });
+    requestIdleCallback(loadGlisseShell, { timeout: 900 });
   } else if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", loadGlisseShell, { once: true });
   } else {
     loadGlisseShell();
   }
+})();
+</script>
+<style id="perf-sprint-20261203">
+/* Speed pack: keep the look, cut paint cost while scrolling / on phones. */
+html.is-scrolling #terms::before,
+html.is-scrolling #income-details-collapsible::before,
+html.is-scrolling #demo .demo-marquee-track,
+html.is-scrolling #results-reports .rr-track,
+html.is-scrolling .welcome-transition:before,
+html.is-scrolling #format .process-step::before,
+html.is-scrolling #escort-not-stereotype .escort-glass::before,
+html.is-scrolling #escort-not-stereotype .escort-glow,
+html.is-scrolling #future .future-glass::before,
+html.is-scrolling #try .try-glass::before{
+  animation-play-state:paused !important;
+}
+@media (max-width:900px){
+  .glass,
+  .proof,
+  .feature,
+  .testimonial,
+  .apply-card,
+  .contact-card,
+  .process-panel,
+  .hero-links a,
+  #demo .demo-marquee-track li,
+  #terms > .container.terms-wrap > .terms-columns > .terms-column,
+  #terms .terms-full .terms-column p,
+  #income-details-collapsible .income-details__button,
+  #result-block .result-col,
+  #apply .survey-dark-step,
+  #apply .apply,
+  .vr__card,
+  .vr-lb__panel{
+    backdrop-filter:blur(6px) saturate(115%) !important;
+    -webkit-backdrop-filter:blur(6px) saturate(115%) !important;
+  }
+  #terms .terms-full .terms-column p::before,
+  #terms .terms-full .terms-column p::after,
+  #income-details-collapsible .income-details__button::before,
+  #result-block .result-col::before,
+  #demo .demo-text-list li::before,
+  #format .process-step::before{
+    filter:none !important;
+    animation:none !important;
+  }
+  #terms::before,
+  #income-details-collapsible::before{
+    animation:none !important;
+  }
+}
+#demo,
+#terms,
+#income-details-collapsible,
+#results-reports,
+#result-block,
+#reviews,
+#apply,
+#end{
+  content-visibility:auto;
+  contain-intrinsic-size:1px 720px;
+}
+</style>
+<script id="perf-scroll-pause-js">
+(function(){
+  var root=document.documentElement;
+  var timer=0;
+  function onScroll(){
+    root.classList.add('is-scrolling');
+    if(timer) clearTimeout(timer);
+    timer=setTimeout(function(){ root.classList.remove('is-scrolling'); },140);
+  }
+  addEventListener('scroll', onScroll, {passive:true});
 })();
 </script>
 </body></html>
