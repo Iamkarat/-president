@@ -7135,16 +7135,29 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 
-<link rel="stylesheet" href="assets/glisse-shell/shell.css?v=20261203e"/>
-<script type="module">
-const loadGlisseShell = () => import("./assets/glisse-shell/shell.js?v=20261203e");
-if ("requestIdleCallback" in window) {
-  requestIdleCallback(loadGlisseShell, { timeout: 1800 });
-} else if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", loadGlisseShell, { once: true });
-} else {
-  loadGlisseShell();
-}
+<link rel="stylesheet" href="assets/glisse-shell/shell.css?v=20261203f"/>
+<script>
+(function () {
+  var loaded = false;
+  function loadGlisseShell() {
+    if (loaded) return;
+    loaded = true;
+    var s = document.createElement("script");
+    s.src = "assets/glisse-shell/shell.js?v=20261203f";
+    s.defer = true;
+    s.onerror = function () {
+      console.warn("[glisse-shell] failed to load header/footer bundle");
+    };
+    document.head.appendChild(s);
+  }
+  if ("requestIdleCallback" in window) {
+    requestIdleCallback(loadGlisseShell, { timeout: 1800 });
+  } else if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadGlisseShell, { once: true });
+  } else {
+    loadGlisseShell();
+  }
+})();
 </script>
 </body></html>
 

@@ -16,7 +16,10 @@ export default defineConfig({
       output: {
         entryFileNames: "shell.js",
         assetFileNames: "shell.[ext]",
-        format: "es",
+        // IIFE so local file:// previews and classic <script> tags work
+        // (ES modules are blocked on file:// by the browser).
+        format: "iife",
+        name: "PresidentGlisseShell",
       },
     },
   },
