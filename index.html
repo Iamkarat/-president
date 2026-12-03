@@ -5602,18 +5602,8 @@ html.has-glisse-shell body::after{
   padding:clamp(38px,8vw,74px) clamp(13px,4vw,32px);
 }
 #result-block::before{
-  content:"";
-  position:absolute;
-  inset:-13px;
-  z-index:0;
-  pointer-events:none;
-  background:
-    var(--grain),
-    linear-gradient(180deg, rgba(3,5,6,.62), rgba(3,5,6,.48) 42%, rgba(3,5,6,.7)),
-    radial-gradient(70% 70% at 50% 45%, rgba(80,220,210,.08), transparent 72%),
-    url("assets/result-door-bg.jpg") center/cover no-repeat;
-  transform:scale(1.02);
-  animation:income-bg-drift 34s ease-in-out infinite;
+  content:none;
+  display:none;
 }
 #result-block .result-inner{
   position:relative;
@@ -6103,8 +6093,7 @@ body:before{
 }
 /* Soft-fade photo washes so they melt into the shared ambient. */
 #terms.terms-apple::before,
-#income-details-collapsible::before,
-#result-block::before{
+#income-details-collapsible::before{
   -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
   mask-image:linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
 }
