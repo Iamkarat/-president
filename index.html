@@ -7917,66 +7917,149 @@ html.is-scrolling #try .try-glass::before{
 }
 </style>
 <style id="zone-dark-format">
-/* "ПЕРВЫЙ ШАГ" accordion moved from the light Apple-style silver theme into the
-   DARK zone — same accordion markup/JS/mechanics, just flipped to dark glass. */
+/* "ПЕРВЫЙ ШАГ" plates — same liquid glass as header/Glisse shell
+   (frost + teal rim + specular bevel). Accordion markup/JS untouched. */
 #format.process-apple{
+  --lg-fill:#6FD4C2;
   background:
     var(--grain),
-    radial-gradient(46% 50% at 14% 8%, rgba(72,230,208,.06), transparent 65%),
-    radial-gradient(40% 40% at 88% 90%, rgba(72,230,208,.05), transparent 64%),
+    radial-gradient(52% 48% at 18% 6%, rgba(111,212,194,.12), transparent 68%),
+    radial-gradient(44% 42% at 86% 92%, rgba(184,148,80,.09), transparent 70%),
+    radial-gradient(36% 34% at 70% 30%, rgba(120,160,255,.07), transparent 68%),
     var(--zone-dark-bg) !important;
   color:var(--zone-dark-ink) !important;
 }
 #format .process-kicker{color:rgba(240,244,243,.5) !important}
+#format .process-intro h2{color:var(--zone-dark-ink) !important}
+#format .process-lead{color:rgba(240,244,243,.72) !important}
+#format .process-lead strong{color:rgba(245,247,246,.92) !important}
+
+#format .process-steps{gap:12px}
+
 #format .process-step{
-  background:linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.015)) !important;
-  border:1px solid rgba(255,255,255,.12) !important;
+  background:
+    linear-gradient(135deg,
+      rgba(255,255,255,.16),
+      rgba(255,255,255,.045) 46%,
+      rgba(111,212,194,.07)) !important;
+  border:1px solid rgba(255,255,255,.22) !important;
+  border-radius:22px !important;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.10),
-    0 13px 34px rgba(0,0,0,.35),
-    0 0 0 1px rgba(255,255,255,.03) !important;
+    inset 0 1px 0 rgba(255,255,255,.34),
+    inset 0 -1px 0 rgba(0,0,0,.22),
+    0 14px 42px rgba(0,0,0,.42),
+    0 0 0 1px rgba(111,212,194,.14) !important;
+  backdrop-filter:blur(20px) saturate(160%) !important;
+  -webkit-backdrop-filter:blur(20px) saturate(160%) !important;
 }
 #format .process-step.is-animating{
-  background:rgba(20,24,24,.92) !important;
+  backdrop-filter:blur(10px) saturate(130%) !important;
+  -webkit-backdrop-filter:blur(10px) saturate(130%) !important;
+  background:rgba(18,22,22,.9) !important;
 }
 #format .process-step::before{
-  background:linear-gradient(120deg, rgba(255,255,255,0), rgba(255,255,255,.16), rgba(255,255,255,0));
+  background:
+    linear-gradient(115deg,
+      transparent 26%,
+      rgba(255,255,255,.28) 45%,
+      rgba(111,212,194,.18) 52%,
+      transparent 72%);
+  background-size:220% 220%;
+  opacity:.55;
+  mix-blend-mode:screen;
 }
 #format .process-step::after{
   background:
-    radial-gradient(60% 50% at 15% -8%, rgba(255,255,255,.12), transparent 62%),
-    linear-gradient(180deg, rgba(255,255,255,.06), transparent 32%);
+    radial-gradient(72% 58% at 14% -12%, rgba(255,255,255,.42), transparent 58%),
+    radial-gradient(48% 42% at 90% 112%, rgba(111,212,194,.16), transparent 62%),
+    linear-gradient(180deg, rgba(255,255,255,.16), transparent 36%);
 }
 #format .process-step:hover{
+  transform:translateY(-1.5px);
+  border-color:rgba(111,212,194,.38) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.14),
-    0 17px 40px rgba(0,0,0,.4),
-    0 0 0 1px rgba(255,255,255,.05) !important;
+    inset 0 1px 0 rgba(255,255,255,.42),
+    inset 0 -1px 0 rgba(0,0,0,.18),
+    0 20px 52px rgba(0,0,0,.46),
+    0 0 0 1px rgba(111,212,194,.22),
+    0 0 32px rgba(111,212,194,.12) !important;
 }
+#format .process-step:hover::before{opacity:.78}
 #format .process-step[open]{
-  background:linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.03)) !important;
-  border-color:rgba(255,255,255,.16) !important;
+  background:
+    linear-gradient(135deg,
+      rgba(255,255,255,.2),
+      rgba(255,255,255,.055) 42%,
+      rgba(111,212,194,.1)) !important;
+  border-color:rgba(111,212,194,.42) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.14),
-    0 20px 47px rgba(0,0,0,.42),
-    0 0 0 1px rgba(255,255,255,.05) !important;
+    inset 0 1px 0 rgba(255,255,255,.4),
+    inset 0 -1px 0 rgba(0,0,0,.18),
+    0 24px 58px rgba(0,0,0,.5),
+    0 0 0 1px rgba(111,212,194,.26),
+    0 0 40px rgba(111,212,194,.14) !important;
+  transform:none;
 }
-#format .process-step summary b{color:var(--zone-dark-ink) !important}
-#format .process-step summary small{color:rgba(240,244,243,.5) !important}
-#format .process-step[open] summary small{color:rgba(240,244,243,.6) !important}
+#format .process-step[open]::before{opacity:.7}
+
+#format .process-step summary b{color:#f5f7f6 !important}
+#format .process-step summary small{color:rgba(240,244,243,.55) !important}
+#format .process-step[open] summary small{color:rgba(111,212,194,.9) !important}
+
 #format .process-step summary::after{
-  background:rgba(255,255,255,.08);
-  border:1px solid rgba(255,255,255,.18);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 1.5px 5.5px rgba(0,0,0,.2);
-  color:rgba(240,244,243,.75);
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.22), rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.36),
+    0 4px 16px rgba(0,0,0,.3);
+  color:rgba(245,247,246,.92);
+  font-size:16px;
+  font-weight:400;
+  backdrop-filter:blur(8px) saturate(140%);
+  -webkit-backdrop-filter:blur(8px) saturate(140%);
 }
-#format .process-step[open] summary::after{background:rgba(255,255,255,.14)}
-#format .process-num{color:rgba(240,244,243,.4) !important}
-#format .process-panel h3{color:var(--zone-dark-ink) !important}
-#format .process-panel p{color:rgba(240,244,243,.66) !important}
-#format .process-panel strong{color:var(--zone-dark-ink) !important}
-#format .decision-list{color:var(--zone-dark-ink) !important}
-#format .process-panel-inner::before{background:rgba(255,255,255,.10)}
+#format .process-step:hover summary::after,
+#format .process-step[open] summary::after{
+  background:linear-gradient(145deg, rgba(111,212,194,.92), rgba(111,212,194,.58));
+  border-color:rgba(255,255,255,.4);
+  color:#051210;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.5),
+    0 0 22px rgba(111,212,194,.34);
+}
+
+#format .process-num{color:rgba(111,212,194,.75) !important}
+#format .process-panel h3{color:#f5f7f6 !important}
+#format .process-panel p{color:rgba(240,244,243,.7) !important}
+#format .process-panel strong{color:#f5f7f6 !important}
+#format .decision-list{color:#f5f7f6 !important}
+#format .process-panel-inner::before{
+  background:linear-gradient(90deg, transparent, rgba(111,212,194,.32), transparent);
+}
+
+#format .seo-context-link{
+  border-color:rgba(255,255,255,.22) !important;
+  background:linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02)) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 10px 28px rgba(0,0,0,.28);
+  backdrop-filter:blur(12px) saturate(140%);
+  -webkit-backdrop-filter:blur(12px) saturate(140%);
+}
+#format .seo-context-link:hover{
+  border-color:rgba(111,212,194,.4) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 0 24px rgba(111,212,194,.12);
+}
+
+@media(max-width:900px){
+  #format .process-step{
+    border-radius:24px !important;
+    backdrop-filter:blur(14px) saturate(145%) !important;
+    -webkit-backdrop-filter:blur(14px) saturate(145%) !important;
+  }
+}
 </style>
 
 <style id="vertical-rhythm-scroll-offset">
