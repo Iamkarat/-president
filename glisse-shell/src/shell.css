@@ -51,18 +51,22 @@
   position: relative;
   isolation: isolate;
   padding: 28px 16px 24px;
-  background: #0a0a0a;
+  background: transparent;
 }
 
 .glisse-footer-backdrop {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: -70vh;
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(60% 50% at 20% 0%, rgba(184, 148, 80, 0.22), transparent 70%),
-    radial-gradient(50% 45% at 90% 100%, rgba(120, 160, 255, 0.12), transparent 72%),
-    linear-gradient(180deg, #141414 0%, #070707 100%);
+    radial-gradient(60% 50% at 20% 12%, rgba(184, 148, 80, 0.22), transparent 70%),
+    radial-gradient(50% 45% at 90% 88%, rgba(120, 160, 255, 0.12), transparent 72%),
+    radial-gradient(45% 40% at 70% 40%, rgba(111, 212, 194, 0.08), transparent 68%),
+    linear-gradient(180deg, transparent 0%, #141414 38%, #070707 100%);
 }
 
 .glisse-footer-card {

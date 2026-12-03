@@ -5024,7 +5024,7 @@ html.has-glisse-shell body::after{
   padding:48px 16px !important;
   position:relative;
   overflow:hidden;
-  background:#050505;
+  background:var(--zone-dark-bg);
   opacity:0;
   transform:translateY(16px);
   transition:opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1);
@@ -5038,7 +5038,7 @@ html.has-glisse-shell body::after{
   pointer-events:none;
   background:
     var(--grain),
-    linear-gradient(180deg, rgba(4,5,6,.58), rgba(4,5,6,.7) 45%, rgba(4,5,6,.86)),
+    linear-gradient(180deg, rgba(4,5,6,.42), rgba(4,5,6,.55) 45%, rgba(4,5,6,.7)),
     url("assets/income-result-bg.jpg") center/cover no-repeat;
   transform:scale(1.02);
   animation:income-bg-drift 34s ease-in-out infinite;
@@ -5506,7 +5506,7 @@ html.has-glisse-shell body::after{
 #results-reports{
   --rr-h:480px;
   position:relative;
-  background:var(--grain), #050505;
+  background:var(--grain), var(--zone-dark-bg);
   padding:13px 16px 48px;
   contain-intrinsic-size:auto 720px;
 }
@@ -5617,7 +5617,7 @@ html.has-glisse-shell body::after{
 #result-block{
   position:relative;
   overflow:hidden;
-  background:#050505;
+  background:var(--zone-dark-bg);
   padding:clamp(38px,8vw,74px) clamp(13px,4vw,32px);
 }
 #result-block::before{
@@ -5628,10 +5628,8 @@ html.has-glisse-shell body::after{
   pointer-events:none;
   background:
     var(--grain),
-    linear-gradient(90deg, rgba(3,5,6,.98) 0%, rgba(3,5,6,.98) 46%, transparent 66%),
-    radial-gradient(22% 78% at 50% 42%, transparent 42%, rgba(3,5,6,.94) 100%),
-    radial-gradient(60% 65% at 50% 45%, rgba(80,220,210,.06), transparent 70%),
-    linear-gradient(180deg, rgba(3,5,6,.9), rgba(3,5,6,.76) 40%, rgba(3,5,6,.95)),
+    linear-gradient(180deg, rgba(3,5,6,.62), rgba(3,5,6,.48) 42%, rgba(3,5,6,.7)),
+    radial-gradient(70% 70% at 50% 45%, rgba(80,220,210,.08), transparent 72%),
     url("assets/result-door-bg.jpg") center/cover no-repeat;
   transform:scale(1.02);
   animation:income-bg-drift 34s ease-in-out infinite;
@@ -6073,7 +6071,11 @@ html.has-glisse-shell body::after{
   --zone-light-glass-bg: linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.30));
   --zone-light-glass-border: rgba(15,40,35,.10);
   --zone-light-glass-shadow: 0 18px 50px rgba(20,40,36,.10);
-  --zone-dark-bg: #050505;
+  --zone-dark-bg:
+    radial-gradient(70% 55% at 15% 0%, rgba(184,148,80,.16), transparent 62%),
+    radial-gradient(55% 50% at 92% 100%, rgba(111,212,194,.10), transparent 68%),
+    radial-gradient(45% 40% at 78% 28%, rgba(120,160,255,.08), transparent 70%),
+    linear-gradient(180deg, #141414 0%, #080808 55%, #050505 100%);
   --zone-dark-ink: #f2f4f3;
   --zone-teal: #48e6d0;
   --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
