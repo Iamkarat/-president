@@ -1,0 +1,141 @@
+:root {
+  --lg-fill: #6FD4C2;
+}
+
+.glisse-header-bar,
+.glisse-footer {
+  --lg-fill: #6FD4C2;
+  --lg-glass: rgb(255 255 255 / 0.08);
+  --lg-rim-shine: 0.85;
+}
+
+.glisse-header-bar {
+  width: min(860px, calc(100% - 24px));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.glisse-toolbar {
+  width: 100%;
+}
+
+.glisse-logo-link {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  text-decoration: none;
+}
+
+.glisse-logo {
+  height: 34px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.glisse-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.header.lg-collapsed .glisse-logo {
+  height: 28px;
+}
+
+.glisse-footer {
+  position: relative;
+  isolation: isolate;
+  padding: 28px 16px 24px;
+  background: #0a0a0a;
+}
+
+.glisse-footer-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 20% 0%, rgba(184, 148, 80, 0.22), transparent 70%),
+    radial-gradient(50% 45% at 90% 100%, rgba(120, 160, 255, 0.12), transparent 72%),
+    linear-gradient(180deg, #141414 0%, #070707 100%);
+}
+
+.glisse-footer-card {
+  width: min(860px, 100%);
+  margin: 0 auto;
+  padding: 22px 20px 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.glisse-footer-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.glisse-footer-logo {
+  height: 36px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.glisse-footer-disclaimer {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+  line-height: 1.55;
+  max-width: 52ch;
+}
+
+.glisse-footer-social {
+  width: fit-content;
+}
+
+.glisse-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.glisse-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glisse-footer-copy {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 11px;
+}
+
+@media (max-width: 850px) {
+  .glisse-header-bar {
+    width: calc(100% - 20px);
+  }
+
+  .glisse-logo {
+    height: 32px;
+  }
+
+  .glisse-footer-top {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .glisse-footer-card {
+    padding: 18px 14px 14px;
+    border-radius: 24px;
+  }
+}

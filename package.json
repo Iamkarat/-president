@@ -1,0 +1,33 @@
+{
+  "name": "-president",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:glisse": "vite build --config glisse-shell/vite.config.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Iamkarat/-president.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Iamkarat/-president/issues"
+  },
+  "homepage": "https://github.com/Iamkarat/-president#readme",
+  "dependencies": {
+    "glisse": "^1.0.2",
+    "pptxgenjs": "^4.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "esbuild": "^0.28.2",
+    "vite": "^8.4.1"
+  }
+}
