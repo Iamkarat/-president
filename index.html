@@ -2536,6 +2536,10 @@ html.has-glisse-shell .footer.footer-premium::before{
   content:none!important;
   display:none!important;
 }
+html.has-glisse-shell body::after{
+  animation:none!important;
+  opacity:0!important;
+}
 </style>
 </head><body>
 
@@ -6936,6 +6940,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 <script id="liquid-glass-system-js">
 (function(){
+ if(document.getElementById('glisse-header-root'))return;
  const header=document.querySelector('.header');
  const nav=document.querySelector('#nav');
  if(!header)return;
@@ -7049,6 +7054,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <script id="clean-header-behavior">
 (function(){
+  if(document.getElementById('glisse-header-root'))return;
   const h=document.querySelector('.header');
   if(!h)return;
   let last=scrollY, raf=0;
@@ -7070,8 +7076,17 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 
-<link rel="stylesheet" href="assets/glisse-shell/shell.css?v=20261203b"/>
-<script type="module" src="assets/glisse-shell/shell.js?v=20261203b"></script>
+<link rel="stylesheet" href="assets/glisse-shell/shell.css?v=20261203d"/>
+<script type="module">
+const loadGlisseShell = () => import("./assets/glisse-shell/shell.js?v=20261203d");
+if ("requestIdleCallback" in window) {
+  requestIdleCallback(loadGlisseShell, { timeout: 1800 });
+} else if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", loadGlisseShell, { once: true });
+} else {
+  loadGlisseShell();
+}
+</script>
 </body></html>
 
 <style id="final-logo-sizing">
